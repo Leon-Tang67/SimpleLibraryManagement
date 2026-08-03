@@ -35,6 +35,9 @@ namespace SimpleLibraryManagement
             Console.WriteLine("\nBorrowing item with id: 5...");
             library.BorrowItemById(5);
 
+            library.ListAllItemsBasedOnAvailability(false);
+            library.ListAllItemsBasedOnAvailability(true);
+
             Console.WriteLine("\nReturning 'The Great Gatsby'...");
             library.ReturnItemById(book1.Id);
             
@@ -43,6 +46,9 @@ namespace SimpleLibraryManagement
 
             Console.WriteLine("\nAll items in the library after returning: ");
             library.ListAllItems();
+            
+            library.ListAllItemsBasedOnAvailability(false);
+            library.ListAllItemsBasedOnAvailability(true);
             
             Console.WriteLine("\nReturning 'The Great Gatsby'...");
             library.ReturnItemById(book1.Id);

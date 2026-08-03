@@ -63,4 +63,19 @@ public class Library
         item.ReturnItem();
         Console.WriteLine($"You have returned: '{item.Title}'");
     }
+    
+    public void ListAllItemsBasedOnAvailability(bool isBorrowed)
+    {
+        Console.WriteLine($"\nAll {(isBorrowed ? "borrowed" : "available")} items in the library are:");
+        List<LibraryItem> results = _items.FindAll(b => b.IsBorrowed == isBorrowed);
+        if (results.Count == 0)
+        {
+            Console.WriteLine("None.");
+            return;
+        }
+        foreach (var item in results)
+        {
+            Console.WriteLine($"Type: {item.GetItemType()}, {item}");
+        }
+    }
 }
