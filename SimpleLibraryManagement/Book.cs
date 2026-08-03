@@ -2,12 +2,10 @@ namespace SimpleLibraryManagement;
 
 public class Book : LibraryItem
 {
-    public Book(string title, string author, int pages)
+    public Book(string title, string author, int pages) : base(title)
     {
-        Title = title;
         Author = author;
         Pages = pages;
-        IsBorrowed = false;
     }
 
     private string Author { get; set; }

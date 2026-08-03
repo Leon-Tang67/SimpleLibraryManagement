@@ -4,11 +4,9 @@ public class Magazine : LibraryItem
 {
     private int IssueNumber { get; set; }
     
-    public Magazine (string title, int issueNumber)
+    public Magazine (string title, int issueNumber) : base(title)
     {
-        Title = title;
         IssueNumber = issueNumber;
-        IsBorrowed = false;
     }
     
     public override string GetItemType() => "Magazine";

@@ -4,13 +4,14 @@ public abstract class LibraryItem
 {
     private static int _nextId = 0;
     public int Id { get; }
-    public string Title { get; protected init; }
-    public bool IsBorrowed  { get; protected set; }
+    public string Title { get; set; }
+    public bool IsBorrowed { get; set; }
     
 
-    protected LibraryItem()
+    protected LibraryItem(string title)
     {
         Id = _nextId++;
+        Title = title;
     }
     
 
