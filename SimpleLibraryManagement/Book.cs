@@ -12,6 +12,6 @@ public class Book : LibraryItem
     private int Pages { get; }
 
     public override string GetItemType() => "Book";
-    public override string GetDescription() => $"Title: {Title}, Author: {Author}, Pages: {Pages}, Id: {Id}, " +
+    public override string ToString() => $"Title: {Title}, Author: {Author}, Pages: {Pages}, Id: {Id}, " +
                                                $"Availability: {(IsBorrowed ? "Unavailable" : "Available")}";
 }

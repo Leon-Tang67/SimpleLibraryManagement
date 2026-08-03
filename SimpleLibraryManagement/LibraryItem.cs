@@ -27,5 +27,5 @@ public abstract class LibraryItem
 
     public abstract string GetItemType();
     
-    public abstract string GetDescription();
+    // public abstract string GetDescription();
 }

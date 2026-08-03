@@ -26,7 +26,7 @@ public class Library
     {
         foreach (var item in _items)
         {
-            Console.WriteLine($"Type: {item.GetItemType()}, {item.GetDescription()}");
+            Console.WriteLine($"Type: {item.GetItemType()}, {item}");
         }
     }
 

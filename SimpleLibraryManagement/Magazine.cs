@@ -11,6 +11,6 @@ public class Magazine : LibraryItem
     
     public override string GetItemType() => "Magazine";
 
-    public override string GetDescription() => $"Title: {Title}, Issue Number: {IssueNumber}, Id: {Id}, " +
+    public override string ToString() => $"Title: {Title}, Issue Number: {IssueNumber}, Id: {Id}, " +
                                                $"Availability: {(IsBorrowed ? "Unavailable" : "Available")}";
 }
