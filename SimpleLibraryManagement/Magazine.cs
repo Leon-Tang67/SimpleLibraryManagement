@@ -2,7 +2,7 @@ namespace SimpleLibraryManagement;
 
 public class Magazine : LibraryItem
 {
-    private int IssueNumber { get; set; }
+    private int IssueNumber { get; }
     
     public Magazine (string title, int issueNumber) : base(title)
     {

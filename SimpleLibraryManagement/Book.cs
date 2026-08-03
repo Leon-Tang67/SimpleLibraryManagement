@@ -8,8 +8,8 @@ public class Book : LibraryItem
         Pages = pages;
     }
 
-    private string Author { get; set; }
-    private int Pages { get; set; }
+    private string Author { get; }
+    private int Pages { get; }
 
     public override string GetItemType() => "Book";
     public override string GetDescription() => $"Title: {Title}, Author: {Author}, Pages: {Pages}, Id: {Id}, " +

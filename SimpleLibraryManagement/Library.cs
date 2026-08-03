@@ -5,21 +5,21 @@ namespace SimpleLibraryManagement;
 
 public class Library
 {
-    List<LibraryItem> items;
+    private readonly List<LibraryItem> _items;
 
     public Library()
     {
-        items = new List<LibraryItem>();
+        _items = new List<LibraryItem>();
     }
 
     public void AddBook(LibraryItem newItem)
     {
-        items.Add(newItem);
+        _items.Add(newItem);
     }
 
     public void ListAllItems()
     {
-        foreach (var item in items)
+        foreach (var item in _items)
         {
             Console.WriteLine($"Type: {item.GetItemType()}, {item.GetDescription()}");
         }
@@ -27,8 +27,8 @@ public class Library
 
     public void BorrowBookById(int itemId)
     {
-        var item = items.Find(b => b.Id == itemId);
-        if (item != null && !item.IsBorrowed)
+        var item = _items.Find(b => b.Id == itemId);
+        if (item is { IsBorrowed: false })
         {
             item.BorrowItem();
             Console.WriteLine($"You have borrowed: {item.Title}");
@@ -41,8 +41,8 @@ public class Library
 
     public void ReturnItemById(int bookId)
     {
-        var item = items.Find(b => b.Id == bookId);
-        if (item != null && item.IsBorrowed)
+        var item = _items.Find(b => b.Id == bookId);
+        if (item is { IsBorrowed: true })
         {
             item.ReturnItem();
             Console.WriteLine($"You have returned: {item.Title}");
