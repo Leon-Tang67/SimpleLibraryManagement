@@ -12,8 +12,13 @@ public class Library
         _items = new List<LibraryItem>();
     }
 
-    public void AddBook(LibraryItem newItem)
+    public void AddItem(LibraryItem newItem)
     {
+        if (_items.Find(b => b.Id == newItem.Id) is not null)
+        {
+            Console.WriteLine($"Adding '{newItem.Title}' failed because ItemId: {newItem.Id} existed. Please choose another one.");
+            return;
+        }
         _items.Add(newItem);
     }
 
@@ -25,37 +30,37 @@ public class Library
         }
     }
 
-    public void BorrowBookById(int itemId)
+    public void BorrowItemById(int itemId)
     {
         var item = _items.Find(b => b.Id == itemId);
         if (item is null)
         {
-            Console.WriteLine("Item not found.");
+            Console.WriteLine($"Item with ItemId: {itemId} not found.");
             return;
         }
         if (item.IsBorrowed)
         {
-            Console.WriteLine($"Item is already borrowed out: {item.Title}");
+            Console.WriteLine($"Borrow failed. '{item.Title}' is already borrowed out.");
             return;
         }
         item.BorrowItem();
-        Console.WriteLine($"You have borrowed: {item.Title}");
+        Console.WriteLine($"You have borrowed: '{item.Title}'");
     }
 
-    public void ReturnItemById(int bookId)
+    public void ReturnItemById(int itemId)
     {
-        var item = _items.Find(b => b.Id == bookId);
+        var item = _items.Find(b => b.Id == itemId);
         if (item is null)
         {
-            Console.WriteLine("Item not found.");
+            Console.WriteLine($"Item with ItemId: {itemId} not found.");
             return;
         }
         if (!item.IsBorrowed)
         {
-            Console.WriteLine($"Item is not borrowed: {item.Title}");
+            Console.WriteLine($"Return failed. '{item.Title}' is not borrowed.");
             return;
         }
         item.ReturnItem();
-        Console.WriteLine($"You have returned: {item.Title}");
+        Console.WriteLine($"You have returned: '{item.Title}'");
     }
 }

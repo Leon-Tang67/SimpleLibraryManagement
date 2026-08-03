@@ -2,7 +2,7 @@ namespace SimpleLibraryManagement;
 
 public class Book : LibraryItem
 {
-    public Book(string title, string author, int pages) : base(title)
+    public Book(string title, string author, int pages, int? id) : base(title, id)
     {
         Author = author;
         Pages = pages;

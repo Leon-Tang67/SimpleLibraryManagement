@@ -8,9 +8,9 @@ public abstract class LibraryItem
     public bool IsBorrowed { get; private set; }
     
 
-    protected LibraryItem(string title)
+    protected LibraryItem(string title, int? id)
     {
-        Id = _nextId++;
+        Id = id ?? _nextId++;
         Title = title;
     }
     

@@ -4,7 +4,7 @@ public class Magazine : LibraryItem
 {
     private int IssueNumber { get; }
     
-    public Magazine (string title, int issueNumber) : base(title)
+    public Magazine (string title, int issueNumber, int? id) : base(title, id)
     {
         IssueNumber = issueNumber;
     }
