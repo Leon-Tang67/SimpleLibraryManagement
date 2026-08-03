@@ -28,28 +28,34 @@ public class Library
     public void BorrowBookById(int itemId)
     {
         var item = _items.Find(b => b.Id == itemId);
-        if (item is { IsBorrowed: false })
+        if (item is null)
         {
-            item.BorrowItem();
-            Console.WriteLine($"You have borrowed: {item.Title}");
+            Console.WriteLine("Item not found.");
+            return;
         }
-        else
+        if (item.IsBorrowed)
         {
-            Console.WriteLine("This item is either not found or already borrowed.");
+            Console.WriteLine($"Item is already borrowed out: {item.Title}");
+            return;
         }
+        item.BorrowItem();
+        Console.WriteLine($"You have borrowed: {item.Title}");
     }
 
     public void ReturnItemById(int bookId)
     {
         var item = _items.Find(b => b.Id == bookId);
-        if (item is { IsBorrowed: true })
+        if (item is null)
         {
-            item.ReturnItem();
-            Console.WriteLine($"You have returned: {item.Title}");
+            Console.WriteLine("Item not found.");
+            return;
         }
-        else
+        if (!item.IsBorrowed)
         {
-            Console.WriteLine("This item is either not found or already returned.");
+            Console.WriteLine($"Item is not borrowed: {item.Title}");
+            return;
         }
+        item.ReturnItem();
+        Console.WriteLine($"You have returned: {item.Title}");
     }
 }

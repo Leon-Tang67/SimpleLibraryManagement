@@ -26,12 +26,18 @@ namespace SimpleLibraryManagement
 
             Console.WriteLine("\nAll items in the library after borrowing:");
             library.ListAllItems();
+            
+            Console.WriteLine("\nBorrowing 'The Great Gatsby'...");
+            library.BorrowBookById(book1.Id);
 
             Console.WriteLine("\nReturning 'The Great Gatsby'...");
             library.ReturnItemById(book1.Id);
 
             Console.WriteLine("\nAll items in the library after returning: ");
             library.ListAllItems();
+            
+            Console.WriteLine("\nReturning 'The Great Gatsby'...");
+            library.ReturnItemById(book1.Id);
         }
     }
 }
