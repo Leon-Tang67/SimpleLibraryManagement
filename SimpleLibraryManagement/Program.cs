@@ -52,6 +52,9 @@ namespace SimpleLibraryManagement
             
             Console.WriteLine("\nReturning 'The Great Gatsby'...");
             library.ReturnItemById(book1.Id);
+
+            Console.WriteLine("\nSearch for 'gatsby'...");
+            library.SearchItemByTitle("n");
         }
     }
 }

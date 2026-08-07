@@ -78,4 +78,18 @@ public class Library
             Console.WriteLine($"Type: {item.GetItemType()}, {item}");
         }
     }
+
+    public void SearchItemByTitle(string title)
+    {
+        var results = _items.Where(item => item.Title.Contains(title, StringComparison.OrdinalIgnoreCase)).ToList();
+        if (results.Count == 0)
+        {
+            Console.WriteLine("No items found.");
+            return;
+        }
+        foreach (var item in results)
+        {
+            Console.WriteLine($"Type: {item.GetItemType()}, {item}");
+        }
+    }
 }
