@@ -6,6 +6,7 @@ public abstract class LibraryItem
     public int Id { get; }
     public string Title { get; }
     public bool IsBorrowed { get; private set; }
+    public User? Borrower { get; private set; }
     
 
     protected LibraryItem(string title, int? id)
@@ -15,14 +16,18 @@ public abstract class LibraryItem
     }
     
 
-    public void BorrowItem()
+    public void BorrowItem(User borrower)
     {
         IsBorrowed = true;
+        Borrower = borrower;
+        Borrower.BorrowItem(this);
     }
 
-    public void ReturnItem()
+    public void ReturnItem(User borrower)
     {
         IsBorrowed = false;
+        Borrower = null;
+        borrower.ReturnItem(this);
     }
 
     public abstract string GetItemType();

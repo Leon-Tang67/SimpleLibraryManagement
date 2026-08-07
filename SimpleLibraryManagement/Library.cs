@@ -30,7 +30,7 @@ public class Library
         }
     }
 
-    public void BorrowItemById(int itemId)
+    public void BorrowItemById(int itemId, User borrower)
     {
         var item = _items.Find(b => b.Id == itemId);
         if (item is null)
@@ -43,11 +43,16 @@ public class Library
             Console.WriteLine($"Borrow failed. '{item.Title}' is already borrowed out.");
             return;
         }
-        item.BorrowItem();
-        Console.WriteLine($"You have borrowed: '{item.Title}'");
+        if (borrower.BorrowedItems.Count >= borrower.LimitOfBorrowedItems)
+        {
+            Console.WriteLine($"Borrow failed. '{borrower.Name}' has reached the limit of borrowed items.");
+            return;
+        }
+        item.BorrowItem(borrower);
+        Console.WriteLine($"'{borrower.Name}' have borrowed: '{item.Title}'");
     }
 
-    public void ReturnItemById(int itemId)
+    public void ReturnItemById(int itemId, User borrower)
     {
         var item = _items.Find(b => b.Id == itemId);
         if (item is null)
@@ -60,8 +65,14 @@ public class Library
             Console.WriteLine($"Return failed. '{item.Title}' is not borrowed.");
             return;
         }
-        item.ReturnItem();
-        Console.WriteLine($"You have returned: '{item.Title}'");
+
+        if (!borrower.BorrowedItems.Contains(item))
+        {
+            Console.WriteLine($"Return failed. '{item.Title}' is not borrowed by {borrower.Name}.");
+            return;
+        }
+        item.ReturnItem(borrower);
+        Console.WriteLine($"'{borrower.Name}' have returned: '{item.Title}'");
     }
     
     public void ListAllItemsBasedOnAvailability(bool isBorrowed)
